@@ -23,6 +23,19 @@ body {
     "Noto Sans Bengali", sans-serif;
 }
 
+/* cursor blink for the typed role in the hero */
+@keyframes blink {
+  50% {
+    border-right-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 .gradient-text {
   background: linear-gradient(90deg, var(--color-brand), var(--color-brand-2));
   -webkit-background-clip: text;

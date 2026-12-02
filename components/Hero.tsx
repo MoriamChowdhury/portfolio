@@ -1,17 +1,12 @@
 import { profile } from "@/data/portfolio";
-import {
-  DownloadIcon,
-  FacebookIcon,
-  GithubIcon,
-  LinkedinIcon,
-  XIcon,
-} from "./Icons";
+import { DownloadIcon, GithubIcon } from "./Icons";
+import ScrambleText from "./ScrambleText";
+import TypedRole from "./TypedRole";
+import MagneticLink from "./MagneticLink";
+import BackgroundClient from "./BackgroundClient";
 
 const socials = [
   { label: "GitHub", href: profile.socials.github, Icon: GithubIcon },
- 
-  
-
 ];
 
 export default function Hero() {
@@ -20,6 +15,9 @@ export default function Hero() {
       id="home"
       className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24"
     >
+      {/* 3D background (fixed, sits behind the whole page) */}
+      <BackgroundClient />
+
       <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-brand/20 blur-3xl" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-2">
@@ -28,22 +26,24 @@ export default function Hero() {
             Hello, I&apos;m
           </p>
           <h1 className="text-4xl font-extrabold sm:text-5xl lg:text-6xl">
-            <span className="gradient-text">{profile.name}</span>
+            <span className="gradient-text">
+              <ScrambleText text={profile.name} />
+            </span>
           </h1>
-          <h2 className="mt-3 text-xl font-semibold text-ink sm:text-2xl">
-            {profile.designation}
+          <h2 className="mt-3 min-h-[2rem] text-xl font-semibold text-ink sm:text-2xl">
+            <TypedRole />
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-muted md:mx-0">
             {profile.tagline}
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
-            <a href={profile.resume} download className="btn-primary">
+            <MagneticLink href={profile.resume} download className="btn-primary">
               <DownloadIcon /> Download Resume
-            </a>
-            <a href="/#contact" className="btn-outline">
+            </MagneticLink>
+            <MagneticLink href="/#contact" className="btn-outline">
               Contact Me
-            </a>
+            </MagneticLink>
           </div>
 
           <ul className="mt-8 flex justify-center gap-3 md:justify-start">

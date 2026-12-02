@@ -1,18 +1,21 @@
 import { about, profile } from "@/data/portfolio";
 import SectionTitle from "./SectionTitle";
+import WordReveal from "./WordReveal";
 import { PinIcon } from "./Icons";
 
 export default function About() {
   return (
     <section id="about" className="py-16 sm:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <SectionTitle title="About Me" subtitle="Curious mind.
-Builder’s mindset." />
+        <SectionTitle
+          title="About Me"
+          subtitle="Curious mind. Builder’s mindset."
+        />
 
-        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-10">
-          <div className="space-y-4 leading-relaxed text-muted">
+        <div className="rounded-2xl border border-line bg-surface/80 p-6 backdrop-blur sm:p-10">
+          <div className="space-y-4 leading-relaxed">
             {about.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
+              <WordReveal key={i} text={p} className="text-ink/90" />
             ))}
           </div>
 
