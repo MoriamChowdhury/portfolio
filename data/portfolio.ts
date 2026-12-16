@@ -9,7 +9,7 @@ export const profile = {
     "I build full-stack web apps with Next.js and TypeScript: authentication, databases, payments and clean interfaces. CSE student at IIUC, Bangladesh.",
 
   photo: "/images/photo.jpg",
-  resume: "/resume .pdf",
+  resume: "/resume.pdf",
 
   email: "moriamchowdhury01@gmail.com",
   phone: "+880 1XXX-XXXXXX",
